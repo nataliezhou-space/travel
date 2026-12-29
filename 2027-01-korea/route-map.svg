@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="-apple-system,'PingFang SC','Hiragino Sans GB','Noto Sans SC',sans-serif">
+  <!-- 路线示意图，不按比例。航班虚线、KTX 实线 -->
+  <rect width="1200" height="800" fill="#FBF6EE"/>
+  <g stroke="#EADFD2" stroke-width="1">
+    <path d="M0 160H1200M0 320H1200M0 480H1200M0 640H1200M200 0V800M400 0V800M600 0V800M800 0V800M1000 0V800"/>
+  </g>
+  <text x="1140" y="720" text-anchor="end" font-size="40" font-weight="700" fill="#2A231F">釜山 → 首尔</text>
+  <text x="1140" y="760" text-anchor="end" font-size="22" fill="#6E6158">2027.1.30 — 2.3 · 5天4晚 · 2人</text>
+
+  <!-- 航段 -->
+  <path d="M230 690 Q 620 690 860 560" fill="none" stroke="#B4532A" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+  <path d="M860 560 Q 830 430 740 360" fill="none" stroke="#1F6B74" stroke-width="8" stroke-linecap="round"/>
+  <path d="M740 360 Q 640 260 700 150" fill="none" stroke="#B4532A" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+
+  <!-- 交通标签 -->
+  <g font-size="22" fill="#B4532A" font-weight="600">
+    <text x="430" y="650">✈ UO674 · 1/30</text>
+    <text x="545" y="245">✈ 7C8905 · 2/3</text>
+  </g>
+  <text x="850" y="455" font-size="22" fill="#1F6B74" font-weight="600">🚄 KTX 030 · 2/1</text>
+
+  <!-- 城市 -->
+  <g>
+    <circle cx="230" cy="690" r="14" fill="#fff" stroke="#6E6158" stroke-width="5"/>
+    <text x="210" y="745" font-size="30" font-weight="700" fill="#2A231F">香港</text>
+
+    <circle cx="860" cy="560" r="20" fill="#B4532A"/>
+    <text x="900" y="572" font-size="38" font-weight="700" fill="#2A231F">釜山</text>
+    <text x="900" y="608" font-size="22" fill="#6E6158">2晚 · 青沙浦 · 南浦洞</text>
+
+    <circle cx="740" cy="360" r="20" fill="#1F6B74"/>
+    <text x="780" y="352" font-size="38" font-weight="700" fill="#2A231F">首尔</text>
+    <text x="780" y="388" font-size="22" fill="#6E6158">2晚 · 益善洞 · 汉南洞 · 乙支路</text>
+
+    <circle cx="700" cy="150" r="14" fill="#fff" stroke="#6E6158" stroke-width="5"/>
+    <text x="730" y="160" font-size="30" font-weight="700" fill="#2A231F">哈尔滨</text>
+  </g>
+
+  <!-- 图例 -->
+  <g font-size="20" fill="#6E6158">
+    <line x1="60" y1="560" x2="110" y2="560" stroke="#B4532A" stroke-width="5" stroke-dasharray="10 8"/>
+    <text x="122" y="567">航班</text>
+    <line x1="60" y1="600" x2="110" y2="600" stroke="#1F6B74" stroke-width="8"/>
+    <text x="122" y="607">高铁</text>
+  </g>
+</svg>
