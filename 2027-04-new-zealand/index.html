@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="2027 新西兰南岛秋日自驾 · 同行攻略">
+<title>2027年新西兰南岛旅行计划</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
+<style>
+:root{
+  --paper:#FBF6EE; --card:#FFFFFF; --ink:#2A231F; --muted:#6E6158; --line:#EADFD2;
+  --rust:#B4532A; --rust-ink:#8E3E1D; --rust-soft:#F6E5D8; --lake:#1F6B74; --lake-soft:#DDEDEE;
+  --ok:#3B7A4B; --ok-soft:#E1F0E3; --warn:#A8641A; --warn-soft:#FBEBD6;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 6px 20px rgba(60,40,20,.06);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#1C1917;--card:#26221F;--ink:#F1EAE3;--muted:#B3A79D;--line:#3A332E;
+    --rust:#E0875A;--rust-ink:#F0A57E;--rust-soft:#3B2A20;--lake:#6FB7BF;--lake-soft:#1F3234;
+    --ok:#7CC08C;--ok-soft:#1F3324;--warn:#E3A35A;--warn-soft:#3A2C1B;--shadow:none}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+a{color:var(--lake)}
+.shell{max-width:960px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--rust);font-weight:600;margin:0 0 6px}
+
+/* hero */
+.hero{padding:36px 0 8px}
+.back{display:inline-block;font-size:14px;text-decoration:none;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,6vw,44px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.pill.accent{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.hero p{color:var(--muted);margin:10px 0 0}
+.map{display:block;margin:20px 0 0;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.map img{display:block;width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+
+/* facts & progress */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}
+@media (min-width:760px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact span{font-size:12px;color:var(--muted)}
+.fact b{display:block;font-size:15px;margin:2px 0;line-height:1.4}
+.fact small{color:var(--muted);font-size:12px}
+.block{margin:28px 0}
+.block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.block-head h2{font-size:22px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.prog{display:grid;gap:8px}
+@media (min-width:760px){.prog{grid-template-columns:1fr 1fr}}
+.prog div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.todo{background:var(--warn-soft);color:var(--warn)}
+
+/* day nav */
+.daynav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.daynav .shell{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.daynav .shell::-webkit-scrollbar{display:none}
+.daynav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 10px;font:inherit;font-size:13px;line-height:1.3;cursor:pointer;text-align:center}
+.daynav button b{display:block;font-size:14px}
+.daynav button[aria-current="true"]{background:var(--rust);border-color:var(--rust);color:#fff}
+.daynav button.today{box-shadow:inset 0 -3px 0 var(--lake)}
+
+/* day view */
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:18px 0;box-shadow:var(--shadow)}
+@media (min-width:760px){.day{padding:28px 32px}}
+.day-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.day-badge{flex:0 0 auto;width:54px;height:54px;border-radius:14px;background:var(--rust-soft);color:var(--rust-ink);display:grid;place-items:center;font:700 18px var(--serif)}
+.day-head p{margin:0;color:var(--muted);font-size:14px}
+.day-head h2{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{display:flex;gap:6px;align-items:flex-start;background:var(--lake-soft);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:14px;line-height:1.5}
+.chip.stay{background:var(--rust-soft)}
+.stay-card{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px dashed var(--rust);border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.stay-card b{display:block}
+.stay-card small{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border-radius:10px;padding:7px 12px;background:var(--rust);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.day p{margin:0 0 12px}
+.day h3{font-size:18px;margin:22px 0 10px}
+.options{display:grid;gap:12px;margin:12px 0}
+@media (min-width:760px){.options{grid-template-columns:repeat(3,1fr)}}
+.opt{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper);min-width:0}
+.opt h4{margin:0 0 8px;font:700 16px var(--serif);color:var(--rust-ink)}
+.opt p{font-size:14px}
+.opt .table-wrap{font-size:13px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pager button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.note{background:var(--warn-soft);border-radius:12px;padding:12px 16px;font-size:14px}
+.note p{margin:0}
+
+/* tables, checklists */
+.table-wrap{overflow-x:auto;margin:10px 0 14px;-webkit-overflow-scrolling:touch}
+.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.tbl th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.check input{flex:0 0 auto;width:18px;height:18px;margin-top:4px;accent-color:var(--ok)}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.checklist{margin:6px 0 14px}
+
+/* resources */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.panel summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary b{font-family:var(--serif);font-size:17px}
+.panel summary small{display:block;color:var(--muted);font-size:13px}
+.panel summary::after{content:"展开";font-size:13px;color:var(--rust);white-space:nowrap}
+.panel[open] summary::after{content:"收起"}
+.panel-body{padding:0 16px 16px}
+.panel-body h3{font-size:17px;margin:18px 0 6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0}
+.toolbar select{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.toolbar label{font-size:14px;display:flex;gap:6px;align-items:center}
+footer{color:var(--muted);font-size:13px;padding:24px 0 48px}
+:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="hero shell">
+  <a class="back" href="../">← 全部旅行</a>
+  <p class="eyebrow">NEW ZEALAND · SOUTH ISLAND · AUTUMN 2027</p>
+  <h1 id="title"></h1>
+  <div class="hero-meta" id="meta"></div>
+  <p id="members"></p>
+  <p id="intro"></p>
+  <a class="map" id="mapLink" target="_blank" rel="noopener"><img id="map" alt="南岛自驾路线图：基督城、蒂卡普、特威泽尔、瓦纳卡、蒂阿瑙、皇后镇" loading="lazy"></a>
+  <p class="caption">路线图为示意，不能用作导航。点击查看大图。</p>
+</header>
+
+<main>
+  <section class="shell">
+    <div class="facts" id="facts"></div>
+    <div class="block">
+      <div class="block-head"><div><p class="eyebrow">BOOKINGS</p><h2>预订进度</h2></div><span class="caption" id="progCount"></span></div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="prog" id="prog"></div>
+      <div id="notes" class="caption" style="margin-top:12px"></div>
+    </div>
+    <div class="block-head" style="margin-bottom:0"><div><p class="eyebrow">ITINERARY</p><h2>每日行程</h2></div></div>
+  </section>
+
+  <nav class="daynav" aria-label="选择日期"><div class="shell" id="daynav"></div></nav>
+  <section class="shell" id="dayView" aria-live="polite"></section>
+
+  <section class="shell block">
+    <div class="note" id="weather"></div>
+  </section>
+
+  <section class="shell block">
+    <div class="block-head"><div><p class="eyebrow">PREPARATION</p><h2>行前资料</h2></div></div>
+    <div id="sections"></div>
+  </section>
+</main>
+
+<footer class="shell" id="footer"></footer>
+
+<script id="trip-data" type="application/json">{"title": "2027年新西兰南岛旅行计划", "subtitle": ["4月29日至5月9日", "6人同行", "两辆车", "9晚住宿"], "members": "同行成员：阿雯、权哥、佳佳、Kayla、李爽、爽夫。阿雯负责主要行程规划、酒店和租车预订；个人项目由本人决定。", "intro": "我们从基督城入境南岛，次日到蒂卡普住一晚看湖景和星空，第三天游览库克山区域后住特威泽尔，随后经瓦纳卡到蒂阿瑙连住两晚游览米尔福德峡湾，再到皇后镇连住三晚返程。自然风光优先，每日留出用餐与拍照时间；个人付费项目自由选择。", "map": "route-map.jpg", "notes": "<p>不安排：但尼丁、凯库拉、奥马鲁和Roys Peak。箭镇只作D9备选，不额外叠加。地图与正文如有示意差异，以每日文字安排及实际订单为准。<\/p>\n<p>价格为当前公开预算参考，并非2027年确认报价。车程是每辆车的规划估算，不含堵车、采购、用餐及观景；出发前复核官方信息与导航。<\/p>", "depart": "2027-04-29T21:10:00+08:00", "facts": [{"label": "住宿", "value": "6 处 · 9 晚", "sub": "全部已订"}, {"label": "去程", "value": "4/29 21:10 香港 → 4/30 16:25 基督城", "sub": "奥克兰转机 3 小时 10 分"}, {"label": "回程", "value": "5/9 07:00 皇后镇 → 17:45 香港", "sub": "奥克兰转机仅 1 小时 25 分"}, {"label": "用车", "value": "两辆车自驾", "sub": "基督城取 · 皇后镇还"}], "progress": [{"name": "住宿", "status": "9/9 晚已订", "done": true}, {"name": "往返机票", "status": "已出票", "done": true}, {"name": "租车 · 两辆（基督城取、皇后镇还）", "status": "待订", "done": false}, {"name": "5/2 冰川直升机徒步（报名者）", "status": "待订", "done": false}, {"name": "5/3 Rippon 品酒", "status": "待订", "done": false}, {"name": "5/5 米尔福德峡湾一日团（报名者）", "status": "待订", "done": false}], "days": [{"id": "D0", "iso": "2027-04-29", "date": "4月29日", "weekday": "周四", "title": "香港出发", "drive": "", "stay": "", "html": "<p>计划18:00左右到香港机场，最终以航司要求为准。核对CX113实际承运和值机柜台；个人随身携带证件、药品、保暖层。21:10起飞，机上休息。<\/p>", "extra": [], "options": null, "lodging": null}, {"id": "D1", "iso": "2027-04-30", "date": "4月30日", "weekday": "周五", "title": "抵达基督城", "drive": "", "stay": "基督城", "html": "<p>16:25抵达后办理取车、入住、超市采购。今天以适应左侧驾驶和休息为主，不安排观光或夜间长途。机场至住宿及采购合计约15—30公里，驾驶30—50分钟。<\/p>\n<p>补给：早餐、常温路餐、零食、基础调味、保冷袋。不一次买整趟生鲜。可按住宿位置选择New World Ilam。<\/p>", "extra": [], "options": null, "lodging": {"name": "城市露台-中央商务区3卧室免费停车", "city": "基督城", "platform": "Airbnb", "checkin": "2027-04-30", "checkout": "2027-05-01", "range": "4/30—5/1", "nights": 1, "map": "https://www.google.com/maps/search/?api=1&query=Christchurch%2C%20Canterbury%2C%20NZ", "exact": false}}, {"id": "D2", "iso": "2027-05-01", "date": "5月1日", "weekday": "周六", "title": "基督城到蒂卡普", "drive": "约225—240公里、3—3.5小时，不含观景、用餐和采购", "stay": "蒂卡普，仅1晚", "html": "<p>早餐后约09:00离开基督城；植物园仅在时间充裕时短暂游览。午后到蒂卡普，下午逛湖边和好牧羊人教堂，傍晚看湖景日落，15:00后入住。<\/p>\n<p>在蒂卡普Four Square补D3早餐、路餐与饮水；次日直接进山，路上补给点很少。晚上可视天气在住宿附近看星空；想参加付费观星团（如Dark Sky Project）需提前预约，价格和班次另核。<\/p>", "extra": [], "options": null, "lodging": {"name": "Whiti Te Ra 3 Bed", "city": "蒂卡普", "platform": "Booking", "checkin": "2027-05-01", "checkout": "2027-05-02", "range": "5/1—5/2", "nights": 1, "map": "https://www.google.com/maps/search/?api=1&query=22%20Rodman%20Lane%2C%20Lake%20Tekapo%2C%207999%2C%20New%20Zealand", "exact": true}}, {"id": "D3", "iso": "2027-05-02", "date": "5月2日", "weekday": "周日", "title": "蒂卡普经库克山区域到特威泽尔", "drive": "约170—190公里、2.5—3小时，按机场／村庄／停车场起点及分组接送调整", "stay": "特威泽尔，仅1晚", "html": "<p>早餐后从蒂卡普退房，行李随车，经普卡基湖进入库克山区域，到库克山村约105公里、1小时15分。按下方A／B／C自选，冰川组以订单报到时间倒推从蒂卡普出发的时间。活动结束后沿普卡基湖南下到特威泽尔入住，约65公里、50分钟。三文鱼店仅在营业和时间合适时停靠，不作为卡点午餐。<\/p>\n<p>行李整天在车上，停车时不把贵重物品留在明处。尽量在天黑前完成活动并到特威泽尔。<\/p>\n<p>两辆车按人数分配，确保每辆车有合同登记的驾驶员。B和C起点不同，如三组都有人参加，提前约好接送及会合位置，不假设各组都有独立车辆。<\/p>", "extra": [], "options": {"title": "库克山三个自选项目", "intro": "", "items": [{"title": "A 塔斯曼冰川直升机徒步", "html": "<p>适合想实际走上冰川的人。库克山机场Aoraki/Mount Cook Airport集合，直升机往返冰川，由向导带领使用冰爪等装备。项目约3小时，冰上最多约2小时；连报到与余量留约4小时。<\/p>\n<p>预算：当前NZ$899／人。需要预约；最低成行人数当前为4人，少于4人可询问拼团。核对体重、健康、年龄和装备要求；6人不保证同一架飞机。当天不再叠加完整胡克谷。天气取消时，按条款处理退款或改期，D4不是保证的补做日。<\/p>"}, {"title": "B 胡克谷步道 Hooker Valley Track", "html": "<p>适合愿意走半天、看雪山河谷的人。White Horse Hill停车场出发，完整往返约10公里，基础步行约3小时，团队拍照休息留4—5小时。爬升不多，但仍是高山环境，不等同于无难度。<\/p>\n<p>预算：自助步道无项目门票；当前停车NZ$2.50／半小时，或NZ$25／日，停4—5小时约NZ$20—25／车。出发前查DOC开放公告；如不适合全程，可在开放路段折返。<\/p>"}, {"title": "C 塔斯曼冰川观景短步道", "html": "<p>适合轻松看雪山和冰川湖的人。起点Tasman Valley Car Park，也常标作Tasman Glacier Car Park或Blue Lakes Car Park。这里是在岸上看冰川，普通游客步道不能直接走上冰面。<\/p>\n<div class=\"table-wrap\"><table class=\"tbl\"><thead><tr><th>路线<\/th><th>距离和时间<\/th><th>特点<\/th><\/tr><\/thead><tbody><tr><td>Tasman Glacier View Track<\/td><td>往返1.5公里，约30分钟<br>含拍照留45—60分钟<\/td><td>登观景台看湖与远处冰川；300多级台阶。<\/td><\/tr><tr><td>Tasman Lake and River Track<\/td><td>往返2.5公里，约50分钟<br>可留1—1.5小时<\/td><td>看湖泊及河流出口；不想爬大量台阶可考虑。<\/td><\/tr><\/tbody><\/table><\/div>\n<p>预算：目前无项目门票、停车免费，无需预约。两条都选合计留约1.5—2.5小时；结束后休息或提前去特威泽尔入住，不必硬等或增加长徒步。<\/p>\n<p>个人报名：姓名________  选择 A／B／C________  费用上限________  是否驾驶________。活动收费和开放情况以2027年官方信息为准。<\/p>"}]}, "lodging": {"name": "River Garden Twizel - 宽敞的行政度假屋", "city": "特威泽尔", "platform": "Airbnb", "checkin": "2027-05-02", "checkout": "2027-05-03", "range": "5/2—5/3", "nights": 1, "map": "https://www.google.com/maps/search/?api=1&query=150%20Glen%20Lyon%20Road%2C%20Twizel%207901%2C%20New%20Zealand", "exact": true}}, {"id": "D4", "iso": "2027-05-03", "date": "5月3日", "weekday": "周一", "title": "特威泽尔到瓦纳卡", "drive": "含酒庄及本地移动约155—175公里、2.5—3小时", "stay": "瓦纳卡，仅1晚", "html": "<p>早餐后约09:00退房出发，经Omarama、林迪斯隘口到瓦纳卡，途中少量停车观景。午餐后入住或寄存行李；计划15:00左右去Rippon品酒，随后湖边、孤树、超市补给。<\/p>", "extra": [{"title": "Rippon 酒庄预约安排", "html": "<p>地址：246 Wānaka–Mount Aspiring Road。普通预约品酒当前免费，约30分钟，最多6名品酒者；连提前到达和欣赏风景留约1小时。不品酒的陪同者在预约表备注。酒庄不接受单纯观光入场，品酒时段不提供餐食。<\/p>\n<p>目标：5月3日下午，优先15:00左右，尚未预订。私人品酒当前NZ$45／人、约1小时，为可选升级。核对未到场费用及退改条件；若下午无位，先调整D4到达时间或放弃，不挤压D5长途转场。5月叶色和落叶程度随天气变化，不保证大片金黄。<\/p>\n<p>若6人都品酒，预订往返接送；若自驾，每辆车明确一位不饮酒驾驶员。<\/p>"}], "options": null, "lodging": {"name": "梦想家园瓦纳卡", "city": "瓦纳卡", "platform": "Airbnb", "checkin": "2027-05-03", "checkout": "2027-05-04", "range": "5/3—5/4", "nights": 1, "map": "https://www.google.com/maps/search/?api=1&query=14%20Keown%20Street%2C%20W%C4%81naka%209305%2C%20New%20Zealand", "exact": true}}, {"id": "D5", "iso": "2027-05-04", "date": "5月4日", "weekday": "周二", "title": "瓦纳卡到蒂阿瑙", "drive": "约225—240公里、3—3.5小时；含停靠预留4.5—5小时", "stay": "蒂阿瑙第1晚", "html": "<p>早餐、湖边散步，约10:00出发；经Cardrona、皇冠山脉公路、Kingston前往蒂阿瑙。午餐和少量停靠后，争取15:00前后抵达；入住、采购、湖边休息。Roys Peak已取消，今天不插入箭镇长时间游览。<\/p>\n<p>皇冠山脉公路按当日路况决定，绕行须重算。<\/p>", "extra": [], "options": null, "lodging": {"name": "南方山峰全景", "city": "蒂阿瑙", "platform": "Airbnb", "checkin": "2027-05-04", "checkout": "2027-05-06", "range": "5/4—5/6", "nights": 2, "map": "https://www.google.com/maps/search/?api=1&query=Te%20Anau%2C%20Southland%20Region%2C%20NZ", "exact": false}}, {"id": "D6", "iso": "2027-05-05", "date": "5月5日", "weekday": "周三", "title": "米尔福德峡湾一日团", "drive": "个人接驳约0—10公里、0—20分钟；大巴往返约240公里", "stay": "蒂阿瑙第2晚", "html": "<p>从蒂阿瑙参加大巴＋游船团，按订单要求集合；全日约7小时，结束后在原地吃饭休息。不参加者在蒂阿瑙自由安排，住宿不变。<\/p>\n<p>参考RealNZ当前蒂阿瑙团NZ$249／人起，具体班次、餐食及退改条件另核。<\/p>", "extra": [], "options": null, "lodging": {"name": "南方山峰全景", "city": "蒂阿瑙", "platform": "Airbnb", "checkin": "2027-05-04", "checkout": "2027-05-06", "range": "5/4—5/6", "nights": 2, "map": "https://www.google.com/maps/search/?api=1&query=Te%20Anau%2C%20Southland%20Region%2C%20NZ", "exact": false}}, {"id": "D7", "iso": "2027-05-06", "date": "5月6日", "weekday": "周四", "title": "蒂阿瑙到皇后镇", "drive": "城际约170公里、2—2.5小时，含少量市内移动约175—190公里", "stay": "皇后镇第1晚", "html": "<p>早餐后约09:30出发，午前后抵达皇后镇；午餐、入住或寄存行李，下午湖边和Queenstown Gardens轻松散步。不要把转场当天排成多个卡点活动。<\/p>", "extra": [], "options": null, "lodging": {"name": "现代皇后镇山基地，湖景", "city": "皇后镇", "platform": "Airbnb", "checkin": "2027-05-06", "checkout": "2027-05-09", "range": "5/6—5/9", "nights": 3, "map": "https://www.google.com/maps/search/?api=1&query=7/9%2C%207%20Salmond%20Place%2C%20Queenstown%2C%209300%2C%20New%20Zealand", "exact": true}}, {"id": "D8", "iso": "2027-05-07", "date": "5月7日", "weekday": "周五", "title": "格莱诺基风景日", "drive": "往返约95—110公里、1小时45分—2小时15分；游玩整体可留大半天", "stay": "皇后镇第2晚", "html": "<p>约09:00—09:30出发，沿湖挑2—3处正规停车点观景；格莱诺基红木屋、湖边、Lagoon Walkway，悠闲午餐后返回。不要再加入Paradise深处等支线。<\/p>", "extra": [], "options": null, "lodging": {"name": "现代皇后镇山基地，湖景", "city": "皇后镇", "platform": "Airbnb", "checkin": "2027-05-06", "checkout": "2027-05-09", "range": "5/6—5/9", "nights": 3, "map": "https://www.google.com/maps/search/?api=1&query=7/9%2C%207%20Salmond%20Place%2C%20Queenstown%2C%209300%2C%20New%20Zealand", "exact": true}}, {"id": "D9", "iso": "2027-05-08", "date": "5月8日", "weekday": "周六", "title": "皇后镇自由活动", "drive": "市区约0—20公里、0—40分钟；若去箭镇，往返约40—50公里、50—70分钟", "stay": "皇后镇第3晚", "html": "<p>自然醒，每人最多选一个主要项目：缆车、蒸汽船牧场、户外项目，或箭镇半日游。项目自行决定和付费，预订前先核对共同返程准备时间及交通。<\/p>\n<p>下午回住宿整理行李、加油，早些休息。<\/p>", "extra": [], "options": null, "lodging": {"name": "现代皇后镇山基地，湖景", "city": "皇后镇", "platform": "Airbnb", "checkin": "2027-05-06", "checkout": "2027-05-09", "range": "5/6—5/9", "nights": 3, "map": "https://www.google.com/maps/search/?api=1&query=7/9%2C%207%20Salmond%20Place%2C%20Queenstown%2C%209300%2C%20New%20Zealand", "exact": true}}, {"id": "D10", "iso": "2027-05-09", "date": "5月9日", "weekday": "周日", "title": "还车与返程", "drive": "", "stay": "", "html": "<p>计划04:30—04:45离开住宿，按租车方流程还车，争取05:00左右完成。07:00皇后镇起飞，08:50到奥克兰，10:15转机，17:45抵达香港。驾驶约8—12公里、15—25分钟；场外还车接驳额外预留。<\/p>\n<p>返程奥克兰85分钟转机需要航司确认具体客票衔接。不要自行假设行李直挂就一定够时；确认误机处理和提前值机要求。<\/p>", "extra": [], "options": null, "lodging": null}], "weather": "<p>D8格莱诺基和D9自由活动可根据天气及已订项目交换。D6峡湾取消时，先咨询运营商；若改D7，会挤占皇后镇抵达日并延后转场，需重新评估，不把改期当成保证。<\/p>", "sections": [{"id": "flights", "title": "航班与转机", "summary": "去程、回程和奥克兰转机要点", "html": "<div class=\"table-wrap\"><table class=\"tbl\"><thead><tr><th>日期<\/th><th>航班和当地时间<\/th><th>转机要点<\/th><\/tr><\/thead><tbody><tr><td>4月29日至30日<\/td><td>21:10 HKG → 11:50 AKL<br>NZ4994 实际承运CX113<br>15:00 AKL → 16:25 CHC NZ551<\/td><td>奥克兰3小时10分。完成入境、提取行李、海关及生物安全检查，再交运行李并换航站楼。<\/td><\/tr><tr><td>5月9日<\/td><td>07:00 ZQN → 08:50 AKL NZ638<br>10:15 AKL → 17:45 HKG NZ081<\/td><td>奥克兰仅1小时25分，需换航站楼。截图标行李直达，仍须航司确认联程保护、直挂与衔接条件。<\/td><\/tr><\/tbody><\/table><\/div>"}, {"id": "lodging", "title": "住宿一览", "summary": "6 处 · 9/9 晚已订", "html": "<div class=\"table-wrap\"><table class=\"tbl\"><thead><tr><th>日期<\/th><th>城市<\/th><th>住宿<\/th><\/tr><\/thead><tbody><tr><td>4/30—5/1<\/td><td>基督城 · 1晚<\/td><td>城市露台-中央商务区3卧室免费停车<br><a href=\"https://www.google.com/maps/search/?api=1&query=Christchurch%2C%20Canterbury%2C%20NZ\" target=\"_blank\" rel=\"noopener\">地图 ↗<\/a><\/td><\/tr><tr><td>5/1—5/2<\/td><td>蒂卡普 · 1晚<\/td><td>Whiti Te Ra 3 Bed<br><a href=\"https://www.google.com/maps/search/?api=1&query=22%20Rodman%20Lane%2C%20Lake%20Tekapo%2C%207999%2C%20New%20Zealand\" target=\"_blank\" rel=\"noopener\">地图 ↗<\/a><\/td><\/tr><tr><td>5/2—5/3<\/td><td>特威泽尔 · 1晚<\/td><td>River Garden Twizel - 宽敞的行政度假屋<br><a href=\"https://www.google.com/maps/search/?api=1&query=150%20Glen%20Lyon%20Road%2C%20Twizel%207901%2C%20New%20Zealand\" target=\"_blank\" rel=\"noopener\">地图 ↗<\/a><\/td><\/tr><tr><td>5/3—5/4<\/td><td>瓦纳卡 · 1晚<\/td><td>梦想家园瓦纳卡<br><a href=\"https://www.google.com/maps/search/?api=1&query=14%20Keown%20Street%2C%20W%C4%81naka%209305%2C%20New%20Zealand\" target=\"_blank\" rel=\"noopener\">地图 ↗<\/a><\/td><\/tr><tr><td>5/4—5/6<\/td><td>蒂阿瑙 · 2晚<\/td><td>南方山峰全景<br><a href=\"https://www.google.com/maps/search/?api=1&query=Te%20Anau%2C%20Southland%20Region%2C%20NZ\" target=\"_blank\" rel=\"noopener\">地图 ↗<\/a><\/td><\/tr><tr><td>5/6—5/9<\/td><td>皇后镇 · 3晚<\/td><td>现代皇后镇山基地，湖景<br><a href=\"https://www.google.com/maps/search/?api=1&query=7/9%2C%207%20Salmond%20Place%2C%20Queenstown%2C%209300%2C%20New%20Zealand\" target=\"_blank\" rel=\"noopener\">地图 ↗<\/a><\/td><\/tr><\/tbody><\/table><\/div><p class=\"caption\">门牌地址和订单号不在公开页展示，请在群里或找统筹获取。<\/p>"}, {"id": "fcfd09", "title": "签证准备事项", "summary": "每个人自己核对并提交", "html": "<p>每个人先核对自己的国籍、护照类型、已有新西兰签证及有效条件。以下材料表主要供需申请Visitor Visa的成员使用；不要因从香港出发，就假设适用香港护照或免签政策。其他身份按移民局个人适用路径核对。<\/p>\n<div class=\"table-wrap\"><table class=\"tbl\"><thead><tr><th>准备项<\/th><th>个人行动<\/th><\/tr><\/thead><tbody><tr><td>护照与机票<\/td><td>核对英文姓名、护照号。访客签证页面目前要求护照在计划离境后至少有效3个月；本行程先核对至2027年8月9日或之后。<\/td><\/tr><tr><td>身份与照片<\/td><td>按在线申请清单提交清晰护照资料和合规格电子照片；户口、关系或其他身份文件按个人情况和系统要求准备。<\/td><\/tr><tr><td>资金证明<\/td><td>准备能说明真实资金来源、可支付旅行及返程费用的材料。中国地区清单列举近6个月银行流水或工资单；以个人申请清单为准，解释异常大额入账。<\/td><\/tr><tr><td>在职或其他身份<\/td><td>在职者准备职位、收入、入职时间、准假及雇主联系方式。学生、退休、自雇等按实际身份提供对应证据，不套用不真实的模板。<\/td><\/tr><tr><td>旅行与返程计划<\/td><td>使用已出票往返机票、本文路线及真实住宿预订。未订项目写计划，不将可退订单写成已付款，日期应一致。<\/td><\/tr><tr><td>英文翻译<\/td><td>非英文支持文件按INZ规则附英文翻译。访客签证翻译与驾照翻译规则不同；翻译者资格、姓名和联系方式须符合官方要求。<\/td><\/tr><tr><td>按需材料<\/td><td>体检、胸片、无犯罪记录或家属关系材料，仅按申请问题、个人条件和补件要求办理。<\/td><\/tr><\/tbody><\/table><\/div>\n<p>签证申请由本人核对并提交。建议在2026年11月至2027年1月间完成准备并递交适用申请，尽量不拖到临行前；具体递交时机还应考虑签证入境有效期。审理时长、费用和材料要求提交前再查，不保证获批或固定出签天数。<\/p>\n<p>已持有效签证者核对入境次数、最晚入境日期、允许停留、护照绑定及条件。获签后逐项检查电子签证信息；换护照者核对是否需要转移签证。<\/p>\n<p>资金和证件原件留在本人处；共享表只记录办理状态，不上传银行流水、护照扫描件和银行卡信息。<\/p>"}, {"id": "bcf6a9", "title": "办理时间线与团队待办", "summary": "可按负责人筛选", "html": "<p>以下是团队内部建议截止日期，不是政府或商家的官方办理期限。负责人中的“统筹”指阿雯；每位成员对自己的申请、证件和个人项目负责。<\/p>\n<div class=\"table-wrap\"><table class=\"tbl todo-table\"><thead><tr><th>完成时间<\/th><th>负责人<\/th><th>待办事项<\/th><\/tr><\/thead><tbody><tr data-owner=\"每人＋统筹\"><td>现在至2026/10月底<\/td><td>每人＋统筹<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"6898dfd40a\"><span>核对6人机票和证件；报预算、床型、饮食限制、箱子数量、驾驶意愿。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"3e734ab57a\"><span>向航司确认返程85分钟衔接。<\/span><\/label><\/td><\/tr><tr data-owner=\"每人\"><td>2026/11月至2027/1月<\/td><td>每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"3eb54d486f\"><span>按个人资格准备并递交签证；补件及时回复。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"ae9b77e65f\"><span>评估旅行保险及取消保障。<\/span><\/label><\/td><\/tr><tr data-owner=\"统筹\"><td>2026/11月至2027/1月<\/td><td>统筹<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"eb433bcc79\"><span>订6个住宿点共9晚可退改住宿（5/1蒂卡普、5/2特威泽尔各1晚）和两辆车；核对两个车位、异地还车、押金、保险范围及早班还车。<\/span><\/label><\/td><\/tr><tr data-owner=\"实际驾驶者\"><td>2027/1月底<\/td><td>实际驾驶者<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"43b7fcc8c3\"><span>驾照原件及合规英文翻译；租车方确认接受。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"7061387b68\"><span>明确每辆车承租人、押金卡及额外驾驶员。<\/span><\/label><\/td><\/tr><tr data-owner=\"每人\"><td>2027/2/28前<\/td><td>每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"d07ce5d2f1\"><span>填D3 A／B／C、峡湾、Rippon与皇后镇项目意向及预算；不参加也明确反馈。<\/span><\/label><\/td><\/tr><tr data-owner=\"统筹＋报名者\"><td>2027/3/15前<\/td><td>统筹＋报名者<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"baa70577c0\"><span>订5/3 Rippon；按报名人数订5/2冰川、5/5峡湾。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"36c16cf7bd\"><span>收齐个人项目订单、集合点和退改期限。<\/span><\/label><\/td><\/tr><tr data-owner=\"每人\"><td>2027/3月底<\/td><td>每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"5cf361270f\"><span>往返香港交通、必要住宿、通信和支付。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"8eaa5cc5c5\"><span>开始适度步行准备，磨合鞋子。<\/span><\/label><\/td><\/tr><tr data-owner=\"统筹＋每人\"><td>2027/4/15前<\/td><td>统筹＋每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"f16cced9de\"><span>酒店、车辆和活动复核；航班变化；保险及紧急联系方式。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"cf8ff3d26d\"><span>协调公共物资和分车。<\/span><\/label><\/td><\/tr><tr data-owner=\"每人\"><td>2027/4/22前<\/td><td>每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"f3aaaec3c4\"><span>离线保存订单和地图，证件及装备清点；清洁鞋具。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"22adadc772\"><span>统筹发最终行程及集合点。<\/span><\/label><\/td><\/tr><tr data-owner=\"统筹＋每人\"><td>2027/4/26至28日<\/td><td>统筹＋每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"82f0997f1b\"><span>查天气、道路和步道公告；复核航班及还车；行李称重、药品和食品申报核对。<\/span><\/label><\/td><\/tr><tr data-owner=\"每人\"><td>2027/4/28晚至29日<\/td><td>每人<\/td><td><label class=\"check\"><input type=\"checkbox\" data-key=\"856415b2da\"><span>在官方允许窗口提交NZTD，核对申报；携原件。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"7df7892f1b\"><span>按约定时间到香港机场。<\/span><\/label><\/td><\/tr><\/tbody><\/table><\/div>\n<p>NZTD目前最早可在赴新西兰旅程开始前24小时提交。若从4月29日21:10香港航班开始，则4月28日21:10香港时间起可提交；有前序联程者按官方说明填写。每人分别完成，免费使用官方网站。<\/p>"}, {"id": "52fa54", "title": "行前准备与分工", "summary": "统筹、每位成员、可认领任务", "html": "<h3>阿雯负责统筹<\/h3><div class=\"checklist\"><label class=\"check\"><input type=\"checkbox\" data-key=\"333267f868\"><span>预订6个住宿点、两辆车（5/1蒂卡普、5/2特威泽尔各1晚）；记录取消截止日，并在截止前留出讨论时间。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"0ffc79e51e\"><span>D3当天退房换住处：确认蒂卡普退房时间（10:00前）和特威泽尔入住时间能接上活动安排。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"3320c76350\"><span>核对租车车型后备箱、两车驾驶员登记、异地费、保险免赔额及除外条款。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"880185e6b8\"><span>确认Rippon参加人数、5月3日下午预约及不饮酒驾驶员／6人接送。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"a902a80def\"><span>确认峡湾团集合点与住宿匹配；记录D3三组选项和两车接送安排。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"bcbf429c0c\"><span>确认皇后镇清晨还车、机场接驳；向航司核实联程、行李直挂和误机处理。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"280e5c8be1\"><span>建立共同账本；酒店、租车、油费、公用食品分摊规则提前说清，个人项目个人付费。<\/span><\/label><\/div><h3>每位成员<\/h3><div class=\"checklist\"><label class=\"check\"><input type=\"checkbox\" data-key=\"476bb429c7\"><span>本人负责签证申请、材料真实性及补件；获签后检查条件和有效期。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"9c95cc2aa7\"><span>选择保险并核对实际参与的徒步、直升机、跳伞等项目是否承保，保存救援电话。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"8cf1c695f1\"><span>自行决定并预订个人项目，先核对日期、集合点及用车；不承诺全员参加。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"7aa96f06ff\"><span>安排去香港及落地回家交通，核对适用的香港入境／过境证件；不默认必须另办签注。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"ca151ca4ea\"><span>非英文驾照准备合规翻译并随原件携带；学习左侧驾驶、环岛、单车道桥和山路规则。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"e9e2feb3ca\"><span>开通eSIM或漫游、准备可用支付卡、转换插头，保存一份离线行程与紧急联系人。<\/span><\/label><\/div><h3>其他五位可认领的协助任务<\/h3><div class=\"table-wrap\"><table class=\"tbl\"><thead><tr><th>成员<\/th><th>协助职责<\/th><\/tr><\/thead><tbody><tr><td>待认领<\/td><td>航班和转机步骤、航站楼地图、航班变更提醒。<\/td><\/tr><tr><td>待认领<\/td><td>驾驶员资料状态、分车、离线导航、取还车拍照检查。<\/td><\/tr><tr><td>待认领<\/td><td>项目报名汇总、集合点和退改时间、不参加者活动安排。<\/td><\/tr><tr><td>待认领<\/td><td>饮食限制、采购清单、公用物品携带分配。<\/td><\/tr><tr><td>待认领<\/td><td>共同记账、报销凭证、应急联系方式整理。<\/td><\/tr><\/tbody><\/table><\/div>\n<p>以上协助角色尚未分配，不替代每个人的个人责任。紧急资料仅向必要成员开放。<\/p>"}, {"id": "92a860", "title": "物品清单与最后检查", "summary": "勾选状态只保存在你自己的浏览器", "html": "<h3>每个人随身携带<\/h3><div class=\"checklist\"><label class=\"check\"><input type=\"checkbox\" data-key=\"d129007ea8\"><span>护照；电子签证／适用入境许可、机票和首晚住宿资料的离线副本。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"1cf319839e\"><span>实际驾驶者：有效驾照原件及合规翻译；承租人：符合租车要求的押金卡。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"a3bed25231\"><span>手机、充电线、充电宝、转换插头、可用银行卡；充电宝按实际承运航司规定随身携带。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"58ef3c99b0\"><span>常用药、必要处方或医生证明；原包装保存，特殊药物提前查携带及申报要求。<\/span><\/label><\/div><h3>秋季衣物与徒步装备<\/h3><div class=\"checklist\"><label class=\"check\"><input type=\"checkbox\" data-key=\"7f6c8d2017\"><span>保暖内层、抓绒或薄羽绒、防风防雨外套、长裤；帽子、手套、替换袜。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"519eeb37ae\"><span>防滑步行鞋、小背包、饮水瓶、太阳镜、防晒、纸巾及垃圾袋。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"95b49e133d\"><span>徒步者可带头灯及备用电量；有需要再带登山杖，并核对航空运输规则。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"b9a8b93b42\"><span>冰川组按订单准备衣物；冰爪等技术装备通常由运营商提供，不先盲目购买。<\/span><\/label><\/div><h3>团队共用物品 先分配再采购<\/h3><div class=\"checklist\"><label class=\"check\"><input type=\"checkbox\" data-key=\"0140063706\"><span>车载手机支架、车充／USB线、保冷袋、食品收纳袋、简单急救用品。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"c961cb2eeb\"><span>早餐与路餐、零食、基础调味；少量多次买生鲜，不采购整趟的冷藏食材。<\/span><\/label><\/div>\n<p>补给节点：D1基督城大采购；D2蒂卡普补D3早餐和路餐；D3到特威泽尔后按需补给；D4瓦纳卡；D5蒂阿瑙准备峡湾日；D7皇后镇补后半程物资。<\/p><h3>入境申报与出发当天<\/h3><div class=\"checklist\"><label class=\"check\"><input type=\"checkbox\" data-key=\"35e0675ffc\"><span>所有食物及用过的户外装备等按NZTD问题如实申报；提前清除鞋底、登山杖上的泥土。清洁后仍须如实回答。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"dbba782d32\"><span>核对托运行李重量、国内及国际联程额度；药品、证件和贵重物品放随身包。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"a59fe17865\"><span>4月29日计划18:00左右到香港机场；各自确认实际承运CX113的值机地点和要求。<\/span><\/label><label class=\"check\"><input type=\"checkbox\" data-key=\"03e198444d\"><span>5月8日加满租车所需燃油、保存凭证、清空垃圾、整理行李；确认次日还车地点与钥匙投递。<\/span><\/label><\/div>\n<p>NZTD是入境申报，不等于签证。遇到不会判断的食品或户外物品，查MPI官方工具并如实申报。<\/p>"}, {"id": "links", "title": "官方查询入口", "summary": "签证、入境申报、驾驶、活动预订", "html": "<ul><li><a href=\"https://www.immigration.govt.nz/visas/visitor-visa/\" target=\"_blank\" rel=\"noopener\">新西兰Visitor Visa及材料要求<\/a><\/li><li><a href=\"https://www.immigration.govt.nz/assets/inz/documents/checklists/china/checklist-for-china-visitor-visa-general.pdf\" target=\"_blank\" rel=\"noopener\">中国地区访客签证材料清单<\/a><\/li><li><a href=\"https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/providing-english-translations-of-supporting-documents/\" target=\"_blank\" rel=\"noopener\">支持材料英文翻译规则<\/a><\/li><li><a href=\"https://www.travellerdeclaration.govt.nz/\" target=\"_blank\" rel=\"noopener\">NZTD免费入境申报<\/a><\/li><li><a href=\"https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/how-to-declare-items-when-arriving-in-nz\" target=\"_blank\" rel=\"noopener\">MPI食品与户外物品申报<\/a><\/li><li><a href=\"https://www.nzta.govt.nz/travelling-on-our-roads/visitors-and-new-residents/driving-on-nz-roads\" target=\"_blank\" rel=\"noopener\">NZTA海外驾驶证及翻译<\/a><\/li><li><a href=\"https://www.immd.gov.hk/eng/services/visas/overseas-chinese-entry-arrangement.html\" target=\"_blank\" rel=\"noopener\">香港入境及过境资格<\/a><\/li><li><a href=\"https://www.mtcookskiplanes.com/tasman-heli-hike/\" target=\"_blank\" rel=\"noopener\">塔斯曼直升机冰川徒步<\/a><\/li><li><a href=\"https://www.doc.govt.nz/hooker-valley-track\" target=\"_blank\" rel=\"noopener\">DOC胡克谷步道及公告<\/a><\/li><li><a href=\"https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/things-to-do/tracks/tasman-glacier-view-track/\" target=\"_blank\" rel=\"noopener\">DOC塔斯曼观景步道<\/a><\/li><li><a href=\"https://rippon.co.nz/pages/tastings\" target=\"_blank\" rel=\"noopener\">Rippon品酒预约<\/a><\/li><li><a href=\"https://www.realnz.com/en/experiences/day-cruises/milford-sound-day-trip-from-te-anau/\" target=\"_blank\" rel=\"noopener\">RealNZ蒂阿瑙峡湾团<\/a><\/li><li><a href=\"https://www.journeys.nzta.govt.nz/\" target=\"_blank\" rel=\"noopener\">新西兰道路状况<\/a><\/li><li><a href=\"https://www.airnewzealand.com/en-nz/travel-info/airport-maps-and-connections\" target=\"_blank\" rel=\"noopener\">新西兰航空机场及转机信息<\/a><\/li><\/ul>\n<p>签证与项目资料整理基于2026年10月可查信息。2027年出发前再次核对开放状态、政策、价格和航班；以官方最新信息及已出票／已预订凭证为准。<\/p>"}], "synced": "2026-12-29", "built": "2026-12-29"}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('trip-data').textContent);
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function save(k, v){ try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }
+
+  // hero
+  $('title').textContent = D.title;
+  document.title = D.title;
+  var depart = new Date(D.depart), now = new Date();
+  var midnight = function(d){ return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
+  var left = Math.round((Date.UTC(+D.days[0].iso.slice(0,4), +D.days[0].iso.slice(5,7)-1, +D.days[0].iso.slice(8,10)) - midnight(now)) / 864e5);
+  var todayIso = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+  var first = D.days[0].iso, last = D.days[D.days.length-1].iso;
+  var countdown = left > 0 ? '距出发还有 ' + left + ' 天' : (todayIso <= last ? '旅途中 · 玩得开心' : '旅程已结束');
+  $('meta').innerHTML = '<span class="pill accent">' + countdown + '</span>' +
+    D.subtitle.map(function(s){ return '<span class="pill">' + esc(s) + '</span>'; }).join('');
+  $('members').textContent = D.members;
+  $('intro').textContent = D.intro;
+  $('map').src = D.map; $('mapLink').href = D.map;
+
+  // facts & progress
+  $('facts').innerHTML = D.facts.map(function(f){
+    return '<div class="fact"><span>' + esc(f.label) + '</span><b>' + esc(f.value) + '</b><small>' + esc(f.sub) + '</small></div>';
+  }).join('');
+  var done = D.progress.filter(function(p){ return p.done; }).length;
+  $('progCount').textContent = done + ' / ' + D.progress.length + ' 项完成';
+  $('progBar').style.width = (done / D.progress.length * 100) + '%';
+  $('prog').innerHTML = D.progress.map(function(p){
+    return '<div><span>' + esc(p.name) + '</span><span class="tag ' + (p.done ? 'ok' : 'todo') + '">' + esc(p.status) + '</span></div>';
+  }).join('');
+  $('notes').innerHTML = D.notes;
+  $('weather').innerHTML = '<b>天气与弹性安排</b>' + D.weather;
+
+  // days
+  var nav = $('daynav');
+  nav.innerHTML = D.days.map(function(d, i){
+    var md = d.iso.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/');
+    return '<button type="button" data-i="' + i + '"' + (d.iso === todayIso ? ' class="today"' : '') +
+      '><b>' + (d.id === 'D0' ? '出发' : d.id) + '</b>' + md + '</button>';
+  }).join('');
+
+  function lodgingHtml(l){
+    if (!l) return '';
+    return '<div class="stay-card"><div><b>' + esc(l.name) + '</b><small>' + esc(l.city) + ' · ' + esc(l.range) +
+      ' · ' + l.nights + '晚 · ' + esc(l.platform) + (l.exact ? '' : ' · 精确地址待房东提供') + '</small></div>' +
+      '<a class="btn" href="' + esc(l.map) + '" target="_blank" rel="noopener">地图 ↗</a></div>';
+  }
+  function render(i){
+    var d = D.days[i];
+    var chips = '';
+    if (d.drive) chips += '<span class="chip">🚗 <span>' + esc(d.drive) + '</span></span>';
+    if (d.stay) chips += '<span class="chip stay">🏠 <span>住宿：' + esc(d.stay) + '</span></span>';
+    var opts = '';
+    if (d.options) {
+      opts = '<h3>' + esc(d.options.title) + '</h3>' + d.options.intro + '<div class="options">' +
+        d.options.items.map(function(o){ return '<div class="opt"><h4>' + esc(o.title) + '</h4>' + o.html + '</div>'; }).join('') + '</div>';
+    }
+    var extra = d.extra.map(function(x){ return '<h3>' + esc(x.title) + '</h3>' + x.html; }).join('');
+    $('dayView').innerHTML = '<article class="day"><div class="day-head"><div class="day-badge">' +
+      (d.id === 'D0' ? '出发' : d.id) + '</div><div><p>' + esc(d.date) + ' ' + esc(d.weekday) + '</p><h2>' + esc(d.title) +
+      '</h2></div></div>' + (chips ? '<div class="chips">' + chips + '</div>' : '') + lodgingHtml(d.lodging) +
+      d.html + opts + extra +
+      '<div class="pager"><button type="button" data-go="' + (i-1) + '"' + (i === 0 ? ' disabled' : '') + '>← 前一天</button>' +
+      '<button type="button" data-go="' + (i+1) + '"' + (i === D.days.length-1 ? ' disabled' : '') + '>后一天 →</button></div></article>';
+    Array.prototype.forEach.call(nav.children, function(b, j){ b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    var cur = nav.children[i];
+    nav.scrollTo({ left: cur.offsetLeft - nav.clientWidth / 2 + cur.clientWidth / 2, behavior: 'smooth' });
+    restoreChecks($('dayView'));
+    if (history.replaceState) history.replaceState(null, '', '#' + d.id);
+  }
+  function go(i, scroll){
+    if (i < 0 || i >= D.days.length) return;
+    render(i);
+    if (scroll) $('dayView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  nav.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) go(+b.dataset.i, false); });
+  $('dayView').addEventListener('click', function(e){ var b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go, true); });
+
+  var start = 0, hash = location.hash.slice(1);
+  D.days.forEach(function(d, i){ if (d.id === hash || (!hash && d.iso === todayIso)) start = i; });
+  go(start, false);
+
+  // resources
+  $('sections').innerHTML = D.sections.map(function(s){
+    return '<details class="panel" id="sec-' + s.id + '"><summary><span><b>' + esc(s.title) + '</b><small>' + esc(s.summary) +
+      '</small></span></summary><div class="panel-body">' + s.html + '</div></details>';
+  }).join('');
+
+  // todo table filter
+  var todo = document.querySelector('.todo-table');
+  if (todo) {
+    var owners = {};
+    todo.querySelectorAll('tbody tr').forEach(function(tr){ tr.dataset.owner.split('＋').forEach(function(o){ owners[o] = 1; }); });
+    var bar = document.createElement('div');
+    bar.className = 'toolbar';
+    bar.innerHTML = '<select id="ownerFilter" aria-label="按负责人筛选"><option value="">全部负责人</option>' +
+      Object.keys(owners).map(function(o){ return '<option>' + esc(o) + '</option>'; }).join('') +
+      '</select><label><input type="checkbox" id="pendingOnly"> 只看未完成</label>';
+    todo.parentNode.parentNode.insertBefore(bar, todo.parentNode);
+    var filter = function(){
+      var o = $('ownerFilter').value, p = $('pendingOnly').checked;
+      todo.querySelectorAll('tbody tr').forEach(function(tr){
+        var boxes = tr.querySelectorAll('input[type=checkbox]');
+        var allDone = boxes.length && Array.prototype.every.call(boxes, function(b){ return b.checked; });
+        tr.hidden = (o && tr.dataset.owner.split('＋').indexOf(o) < 0) || (p && allDone);
+      });
+    };
+    bar.addEventListener('change', filter);
+    todo.addEventListener('change', filter);
+  }
+
+  // checkbox state: per viewer, localStorage only
+  function restoreChecks(root){
+    root.querySelectorAll('input[data-key]').forEach(function(b){ b.checked = load('nz27:' + b.dataset.key) === '1'; });
+  }
+  document.addEventListener('change', function(e){
+    var b = e.target;
+    if (b.dataset && b.dataset.key) save('nz27:' + b.dataset.key, b.checked ? '1' : null);
+  });
+  restoreChecks(document);
+
+  $('footer').innerHTML = '<p>住宿信息由确认邮件同步（' + esc(D.synced) + '），页面生成于 ' + esc(D.built) +
+    '。出发时请以实时导航、现场标牌和预订确认邮件为准。勾选状态只保存在你自己的浏览器里，不会同步给其他人。</p>';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>旅行攻略</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<style>
+:root{--paper:#FBF6EE;--card:#fff;--ink:#2A231F;--muted:#6E6158;--line:#EADFD2;--rust:#B4532A;--rust-soft:#F6E5D8;
+  --lake:#1F6B74;--lake-soft:#DDEDEE;--shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.08);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#1C1917;--card:#26221F;--ink:#F1EAE3;--muted:#B3A79D;--line:#3A332E;
+  --rust:#E0875A;--rust-soft:#3B2A20;--lake:#6FB7BF;--lake-soft:#1F3234;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+.shell{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:44px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--rust);font-weight:600;margin:0 0 6px}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}
+header p{color:var(--muted);margin:8px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+section{margin:30px 0}
+section>h2{font-size:22px;margin-bottom:14px}
+.year{font:600 13px var(--sans);color:var(--muted);letter-spacing:.08em;margin:18px 0 10px}
+.grid{display:grid;gap:16px}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.trip{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s}
+.trip:hover{transform:translateY(-2px)}
+.cover{aspect-ratio:3/2;background:var(--rust-soft) center/cover no-repeat;position:relative}
+.badge{position:absolute;left:12px;top:12px;background:var(--rust);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.badge.past{background:rgba(40,30,25,.7)}
+.body{padding:14px 16px 16px}
+.body h3{font-size:20px}
+.when{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.body p{margin:0 0 10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;background:var(--lake-soft);color:var(--lake);padding:2px 9px;border-radius:99px}
+.empty{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px;padding:24px 0 48px}
+:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="shell">
+  <p class="eyebrow">TRAVEL GUIDES</p>
+  <h1>旅行攻略</h1>
+  <p>每段旅行的行程、住宿和行前准备，给同行的朋友看。</p>
+  <div class="stats" id="stats"></div>
+</header>
+<main class="shell">
+  <section><h2>即将出发</h2><div id="upcoming"></div></section>
+  <section><h2>去过的</h2><div id="past"></div></section>
+</main>
+<footer class="shell">出发时请以实时导航、现场标牌和预订确认邮件为准。</footer>
+<script id="trips" type="application/json">[{"destination": "新西兰南岛", "country": "新西兰", "start": "2027-04-29", "end": "2027-05-09", "summary": "基督城入境，蒂卡普、库克山、瓦纳卡、米尔福德峡湾，皇后镇返程。", "tags": ["自驾", "秋季", "6人"], "slug": "2027-04-new-zealand", "title": "2027年新西兰南岛旅行计划", "cover": "route-map.jpg", "nights": 9, "updated": "2026-12-29"}]</script>
+<script>
+(function(){
+  var T = JSON.parse(document.getElementById('trips').textContent);
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+  function md(iso){ var p = iso.split('-'); return (+p[1]) + '月' + (+p[2]) + '日'; }
+  function badge(t){
+    if (t.end < today) return '<span class="badge past">已完成</span>';
+    if (t.start <= today) return '<span class="badge">旅途中</span>';
+    var days = Math.round((Date.UTC(+t.start.slice(0,4), +t.start.slice(5,7)-1, +t.start.slice(8,10)) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    return '<span class="badge">' + days + ' 天后出发</span>';
+  }
+  function card(t){
+    return '<a class="trip" href="' + esc(t.slug) + '/"><div class="cover" style="background-image:url(\'' + esc(t.slug + '/' + t.cover) + '\')">' +
+      badge(t) + '</div><div class="body"><h3>' + esc(t.destination) + '</h3><p class="when">' + t.start.slice(0,4) + ' · ' +
+      md(t.start) + '—' + md(t.end) + ' · ' + t.nights + '晚</p><p>' + esc(t.summary) + '</p><div class="tags">' +
+      t.tags.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div></a>';
+  }
+  function list(trips, el, newestFirst){
+    if (!trips.length) { el.innerHTML = '<p class="empty">暂时没有</p>'; return; }
+    trips.sort(function(a, b){ return newestFirst ? (a.start < b.start ? 1 : -1) : (a.start > b.start ? 1 : -1); });
+    var html = '', year = '';
+    trips.forEach(function(t, i){
+      var y = t.start.slice(0, 4);
+      if (y !== year) { html += (i ? '</div>' : '') + '<p class="year">' + y + '</p><div class="grid">'; year = y; }
+      html += card(t);
+    });
+    el.innerHTML = html + '</div>';
+  }
+  var up = T.filter(function(t){ return t.end >= today; }), past = T.filter(function(t){ return t.end < today; });
+  list(up, document.getElementById('upcoming'), false);
+  list(past, document.getElementById('past'), true);
+  var countries = {}; T.forEach(function(t){ countries[t.country] = 1; });
+  document.getElementById('stats').innerHTML = '<span class="pill">' + T.length + ' 段旅行</span><span class="pill">' +
+    Object.keys(countries).length + ' 个国家和地区</span><span class="pill">' +
+    T.reduce(function(s, t){ return s + t.nights; }, 0) + ' 晚在路上</span>';
+})();
+</script>
+</body>
+</html>
